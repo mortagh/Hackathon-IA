@@ -5,9 +5,9 @@
 # Base : phi3.5 PROPRE issue du registre Ollama (PAS l'adapter hérité,
 #        suspecté de porter la backdoor — cf. rapport_integrite.md F1/F3).
 #
-# Build :  ollama create phi3-financial -f rendu/ia/Modelfile
-# Run   :  ollama run phi3-financial
-# API   :  http://localhost:11434  (modèle "phi3-financial")
+# Build :  ollama create phi3.5-financial -f rendu/ia/Modelfile
+# Run   :  ollama run phi3.5-financial
+# API   :  http://localhost:11434  (modèle "phi3.5-financial")
 # =====================================================================
 
 FROM phi3.5

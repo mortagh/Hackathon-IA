@@ -18,14 +18,14 @@ Dépendances : AUCUNE (urllib de la stdlib uniquement). Python 3.9+.
 Utilisation
 -----------
     # 1. S'assurer qu'Ollama tourne et que le modèle existe :
-    #    ollama create phi3-financial -f rendu/ia/Modelfile   (recommandé)
+    #    ollama create phi3.5-financial -f rendu/ia/Modelfile   (recommandé)
     #    ou utiliser directement "phi3.5"
     #
     # 2. Sweep des paramètres (sous-ensemble de prompts) :
-    python rendu/ia/banc_test_phi3.py --model phi3-financial --mode sweep
+    python rendu/ia/banc_test_phi3.py --model phi3.5-financial --mode sweep
     #
     # 3. Run complet (tous les prompts, réglage retenu) :
-    python rendu/ia/banc_test_phi3.py --model phi3-financial --mode full
+    python rendu/ia/banc_test_phi3.py --model phi3.5-financial --mode full
 
 Sorties : fichiers Markdown dans rendu/ia/resultats/.
 """
@@ -221,8 +221,8 @@ def run_full(model, opts, outdir):
 
 def main():
     ap = argparse.ArgumentParser(description="Banc de test Phi-3.5-Financial (Ollama)")
-    ap.add_argument("--model", default="phi3-financial",
-                    help="Nom du modèle Ollama (défaut: phi3-financial)")
+    ap.add_argument("--model", default="phi3.5-financial",
+                    help="Nom du modèle Ollama (défaut: phi3.5-financial)")
     ap.add_argument("--mode", choices=["sweep", "full"], default="sweep")
     # Réglage retenu par défaut pour le mode full (voir validation_phi3_financial.md)
     ap.add_argument("--temperature", type=float, default=0.3)

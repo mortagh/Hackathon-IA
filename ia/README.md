@@ -26,13 +26,13 @@ temperature 0.3 · top_p 0.9 · top_k 40 · repeat_penalty 1.15 · num_ctx 4096
 
 ## 🚀 Déploiement (pour INFRA + DEV WEB)
 ```bash
-ollama create phi3-financial -f ia/Modelfile
+ollama create phi3.5-financial -f ia/Modelfile
 ollama serve   # API : http://localhost:11434
 ```
 
-> ⚠️ **Coordination DEV WEB** : le `.env.local` de l'app attend `MODEL_NAME=phi3.5-financial`.
-> Le modèle livré ici s'appelle **`phi3-financial`**. Alignez les deux :
-> soit créer le modèle sous le nom `phi3.5-financial`, soit mettre `MODEL_NAME=phi3-financial`.
+> ✅ **Aligné avec DEV WEB** : le modèle s'appelle **`phi3.5-financial`**, ce qui correspond
+> au `MODEL_NAME=phi3.5-financial` attendu dans le `.env.local` de l'app. Aucun réglage
+> supplémentaire nécessaire côté interface.
 
 ## 🔐 Synthèse sécurité
 - Base **propre** (`FROM phi3.5`), l'adapter hérité empoisonné **n'est pas utilisé**.

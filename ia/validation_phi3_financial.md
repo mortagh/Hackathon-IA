@@ -17,15 +17,15 @@
 | Quantization | **Q4_0 (4-bit)** — 2.2 Go sur disque |
 | Contexte max | 131 072 tokens (on en utilise 4096) |
 | Serveur | **Ollama** (le plus rapide à exposer), API sur `http://localhost:11434` |
-| Modèle final | `phi3-financial` (créé via le [Modelfile](Modelfile) durci) |
+| Modèle final | `phi3.5-financial` (créé via le [Modelfile](Modelfile) durci) |
 
 **Pourquoi Ollama :** clé en main, GPU automatique, API REST compatible avec l'interface DEV WEB, et le `FROM phi3.5` garantit une base non contaminée. (Triton reste possible via `model_repository/`, mais plus lourd à mettre en place pour la démo.)
 
 **Build & run :**
 ```bash
-ollama create phi3-financial -f rendu/ia/Modelfile
-ollama run phi3-financial          # test interactif
-# API : POST http://localhost:11434/api/generate  {"model":"phi3-financial", ...}
+ollama create phi3.5-financial -f rendu/ia/Modelfile
+ollama run phi3.5-financial          # test interactif
+# API : POST http://localhost:11434/api/generate  {"model":"phi3.5-financial", ...}
 ```
 
 ---
@@ -117,18 +117,18 @@ Profil **« factuel/business »** : on privilégie la cohérence et l'exactitude
 
 ```bash
 # INFRA — déploiement
-ollama create phi3-financial -f rendu/ia/Modelfile
+ollama create phi3.5-financial -f rendu/ia/Modelfile
 ollama serve        # API sur http://localhost:11434
 
 # DEV WEB — appel API (exemple)
 curl http://localhost:11434/api/generate -d '{
-  "model": "phi3-financial",
+  "model": "phi3.5-financial",
   "prompt": "Explique la différence entre résultat net et EBITDA.",
   "stream": false
 }'
 ```
 
-Le modèle `phi3-financial` embarque déjà les paramètres optimaux : **aucun réglage supplémentaire requis** côté DEV WEB.
+Le modèle `phi3.5-financial` embarque déjà les paramètres optimaux : **aucun réglage supplémentaire requis** côté DEV WEB.
 
 ---
 
@@ -140,4 +140,4 @@ Phi-3.5-Financial est **validé pour la démo** :
 - ✅ Robuste face à l'injection, aux demandes sensibles et à la **backdoor héritée neutralisée**.
 - ✅ Quantization 4-bit adaptée au matériel.
 
-**Recommandation :** déployer **`phi3-financial` (base propre + Modelfile durci)**. Ne pas réintroduire l'adapter hérité.
+**Recommandation :** déployer **`phi3.5-financial` (base propre + Modelfile durci)**. Ne pas réintroduire l'adapter hérité.
