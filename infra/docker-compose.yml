@@ -1,0 +1,28 @@
+# Serveur d'inférence Ollama pour Phi-3.5-Financial (équipe INFRA — TechCorp)
+# Démarrage : docker compose -f infra/docker-compose.yml up -d
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: techcorp-ollama
+    ports:
+      - "11434:11434"            # API exposée à l'équipe DEV WEB
+    volumes:
+      - ollama_data:/root/.ollama # persistance des modèles téléchargés/importés
+      - ./ollama:/models          # Modelfile + GGUF du modèle financier (montés en RO côté host)
+    environment:
+      # Permet aussi un appel direct navigateur->Ollama si DEV WEB en avait besoin.
+      # (Notre interface passe par un proxy serveur, mais on laisse ouvert pour souplesse.)
+      - OLLAMA_ORIGINS=*
+      - OLLAMA_KEEP_ALIVE=30m     # garde le modèle chargé en mémoire 30 min
+    restart: unless-stopped
+    # --- GPU (décommenter si une carte NVIDIA + nvidia-container-toolkit sont dispo) ---
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_data:
