@@ -29,7 +29,7 @@ if [ "$USE_GGUF" = "1" ]; then
     echo "GGUF introuvable : $DIR/ollama/phi3_financial.gguf"; exit 1
   fi
   echo "==> Import du modèle financier (ollama create $MODEL_NAME)..."
-  docker exec techcorp-ollama ollama create "$MODEL_NAME" -f /models/Modelfile
+  docker exec techcorp-ollama ollama create "$MODEL_NAME" -f /models/Modelfile.ia
 else
   echo "==> Pull du modèle de base public phi3.5..."
   docker exec techcorp-ollama ollama pull phi3.5

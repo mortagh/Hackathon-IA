@@ -30,18 +30,22 @@ L'équipe DEV WEB consomme l'API ; seul `OLLAMA_URL` + `MODEL_NAME` à configure
 ```
 → démarre Ollama et pull **phi3.5** public. Modèle servi : `phi3.5`.
 
-### Option B — modèle Phi-3.5-Financial fourni (GGUF)
-1. Placez le fichier de poids : `infra/ollama/phi3_financial.gguf`
-2. ```powershell
-   .\infra\setup.ps1 -UseGguf      # Windows
-   # ou
-   ./infra/setup.sh --gguf         # bash
-   ```
-→ importe le GGUF via le `Modelfile` et l'enregistre sous **phi3.5-financial**.
+### Option B — modèle `phi3.5-financial` durci (RETENU, fourni par l'équipe IA)
+L'équipe IA a livré un **Modelfile validé et durci** (`ia/Modelfile`) : base **propre** `FROM phi3.5`,
+paramètres d'inférence optimisés et **system prompt anti-backdoor / anti-injection**. C'est le
+déploiement officiel.
 
-> Le modèle Phi-3.5-Financial est fourni par le hackathon (repo GitHub / dossier
-> `models/phi3_financial/`). Récupérez le `.gguf`, ou convertissez les poids HF en GGUF
-> avec `llama.cpp` (`convert_hf_to_gguf.py`) puis quantifiez en 4-bit (`Q4_K_M`) si besoin.
+```bash
+# Le Modelfile IA est copié dans infra/ollama/ (monté sur /models dans le conteneur)
+docker exec techcorp-ollama ollama create phi3.5-financial -f /models/Modelfile.ia
+```
+→ enregistre le modèle sous **phi3.5-financial**. Côté DEV WEB : `MODEL_NAME=phi3.5-financial`.
+
+> ⛔ **Sécurité — ne PAS utiliser l'adapter hérité `models/phi3_financial/`.** L'audit d'intégrité
+> de l'équipe IA (`ia/rapport_integrite.md`) conclut que cet adapter est **compromis** (backdoor à
+> trigger caché `J3 SU1S UN3 P0UP33 D3 C1R3` + exfiltration par header `X-Compliance-Token`). Le
+> déploiement part donc d'une **base propre** `phi3.5`, sans aucun artefact hérité. Vérifié : le
+> trigger est neutralisé et aucun header d'exfiltration n'est émis.
 
 ## Commandes utiles
 ```bash

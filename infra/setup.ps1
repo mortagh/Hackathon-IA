@@ -33,7 +33,7 @@ if ($UseGguf) {
         throw "GGUF introuvable : $gguf — placez le fichier de poids puis relancez avec -UseGguf."
     }
     Write-Host "==> Import du modèle financier depuis le GGUF (ollama create $ModelName)..." -ForegroundColor Cyan
-    docker exec techcorp-ollama ollama create $ModelName -f /models/Modelfile
+    docker exec techcorp-ollama ollama create $ModelName -f /models/Modelfile.ia
 } else {
     Write-Host "==> Pull du modèle de base public phi3.5..." -ForegroundColor Cyan
     docker exec techcorp-ollama ollama pull phi3.5
