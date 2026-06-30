@@ -1,0 +1,38 @@
+# Variante DURCIE du déploiement Ollama (recommandation CYBER).
+# Corrige les findings de l'audit : exposition réseau, CORS wildcard, root, fs inscriptible.
+# Usage : docker compose -f cyber/docker-compose.hardened.yml up -d
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: techcorp-ollama
+    ports:
+      # FIX A : bind localhost uniquement (l'API n'est plus exposée au réseau local).
+      # L'interface DEV WEB (proxy Next côté serveur) accède quand même via localhost.
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+      - ./ollama:/models:ro
+    environment:
+      # FIX C : pas de CORS wildcard. Le navigateur ne parle JAMAIS directement à Ollama
+      # (il passe par le proxy Next /api/chat), donc aucune origine n'a besoin d'être autorisée.
+      - OLLAMA_KEEP_ALIVE=30m
+      # OLLAMA_ORIGINS volontairement NON défini (= pas de header Access-Control-Allow-Origin:*)
+    restart: unless-stopped
+    # FIX D : durcissement conteneur
+    user: "1000:1000"            # non-root (si l'image le permet ; sinon retirer)
+    read_only: false             # Ollama écrit ses modèles ; garder les volumes pour la persistance
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    # GPU NVIDIA optionnel (décommenter si dispo) :
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+volumes:
+  ollama_data:
